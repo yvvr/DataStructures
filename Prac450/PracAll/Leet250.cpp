@@ -8,6 +8,7 @@
 #include <map>
 #include <queue>
 #include <deque>
+#include <stack>
 
 /**
  * 1929. Concatenation of Array.
@@ -92,6 +93,713 @@ bool isAnagram2(std::string s, std::string t)
 
     return true;
 }
+
+/**
+ * 1299. Replace Elements with Greatest Element on Right Side
+ */
+std::vector<int> replaceElements(std::vector<int> &arr)
+{
+    int max = -1;
+    for (int i = arr.size() - 1; i >= 0; i--)
+    {
+        int temp = arr[i];
+        arr[i] = max;
+        max = std::max(temp, max);
+    }
+
+    return arr;
+}
+
+/**
+ * 392. Is Subsequence
+ */
+bool isSubsequence(std::string s, std::string t)
+{
+    int i = 0, j = 0;
+    while (i < s.length() && j < t.length())
+    {
+        if (s[i] == t[j])
+        {
+            i++;
+            j++;
+        }
+        else
+        {
+            j++;
+        }
+    }
+
+    return i == s.length();
+}
+
+/**
+ * 422. Valid Word Square
+ */
+bool validWordSquare(std::vector<std::string> &words)
+{
+    // for (int i = 0; i < words.size(); i++) {
+    //     std::string col = "";
+    //     for (int j = 0; j < words.size(); j++) {
+    //         if (j < words[i].length()) {
+    //             col.push_back(words[j][i]);
+    //         } else {
+    //             break;
+    //         }
+    //     }
+    //     if (words[i] != col) {
+    //         return false;
+    //     }
+    // }
+
+    // return true;
+
+    for (int i = 0; i < words.size(); i++)
+    {
+        for (int j = 0; j < words[i].size(); j++)
+        {
+            if (j >= words.size() || i >= words[j].size() ||
+                words[i][j] != words[j][i])
+            {
+                return false;
+            }
+        }
+    }
+
+    return true;
+}
+
+/**
+ * 1056. Confusing Number
+ */
+bool confusingNumber(int n)
+{
+    std::unordered_map<int, int> map{{0, 0}, {1, 1}, {6, 9}, {8, 8}, {9, 6}};
+    int rN = 0, num = n;
+    while (n > 0)
+    {
+        int digit = n % 10;
+        if (map.find(digit) == map.end())
+        {
+            return false;
+        }
+
+        digit = map[digit];
+        rN = rN * 10 + digit;
+        n = n / 10;
+    }
+
+    return num != rN;
+}
+
+/**
+ * 760. Find Anagram Mappings
+ */
+std::vector<int> anagramMappings(std::vector<int> &nums1, std::vector<int> &nums2)
+{
+    std::unordered_map<int, int> map;
+    std::vector<int> res;
+
+    for (int i = 0; i < nums2.size(); i++)
+    {
+        map[nums2[i]] = i;
+    }
+
+    for (int i = 0; i < nums1.size(); i++)
+    {
+        res.push_back(map[nums1[i]]);
+    }
+
+    return res;
+}
+
+/**
+ * 734. Sentence Similarity
+ */
+bool areSentencesSimilar(std::vector<std::string> &sentence1, std::vector<std::string> &sentence2, std::vector<std::vector<std::string>> &similarPairs)
+{
+
+    if (sentence1.size() != sentence2.size())
+    {
+        return false;
+    }
+
+    std::unordered_map<std::string, std::unordered_set<std::string>> similar;
+    for (auto &pair : similarPairs)
+    {
+        similar[pair[0]].insert(pair[1]);
+        similar[pair[1]].insert(pair[0]);
+    }
+
+    for (int i = 0; i < sentence1.size(); i++)
+    {
+        if (sentence1[i] != sentence2[i] &&
+            similar[sentence1[i]].count(sentence2[i]) == 0)
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/**
+ * 1133. Largest Unique Number
+ */
+int largestUniqueNumber(std::vector<int> &nums)
+{
+    std::unordered_map<int, int> map;
+
+    for (auto &num : nums)
+    {
+        map[num] += 1;
+    }
+
+    int res = -1;
+    for (auto &pair : map)
+    {
+        if (pair.second == 1)
+        {
+            res = std::max(res, pair.first);
+        }
+    }
+
+    return res;
+}
+
+/**
+ * 1165. Single-Row Keyboard
+ */
+int calculateTime(std::string keyboard, std::string word)
+{
+    std::unordered_map<char, int> map;
+    for (int i = 0; i < keyboard.length(); i++)
+    {
+        map[keyboard[i]] = i;
+    }
+
+    int time = 0, preIndex = 0;
+    for (auto &ch : word)
+    {
+        time += std::abs(map[ch] - preIndex);
+        preIndex = map[ch];
+    }
+
+    return time;
+}
+
+/**
+ * 266. Palindrome Permutation
+ */
+bool canPermutePalindrome(std::string s)
+{
+    std::unordered_map<char, int> map;
+    for (auto &ch : s)
+    {
+        map[ch] += 1;
+    }
+
+    bool singleOdd = false;
+    for (auto &pair : map)
+    {
+        if (pair.second % 2 == 0)
+        {
+            continue;
+        }
+
+        if (pair.second % 2 == 1 && !singleOdd)
+        {
+            singleOdd = true;
+        }
+        else
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/**
+ * 1426. Counting Elements
+ */
+int countElements(std::vector<int> &arr)
+{
+    std::unordered_set<int> set;
+    for (auto &num : arr)
+    {
+        set.insert(num);
+    }
+
+    int count = 0;
+    for (auto &num : arr)
+    {
+        if (set.find(num + 1) != set.end())
+        {
+            count++;
+        }
+    }
+
+    return count;
+}
+
+/**
+ * 1427. Perform String Shifts
+ */
+std::string stringShift(std::string s, std::vector<std::vector<int>> &shift)
+{
+    int count = 0;
+    for (int i = 0; i < shift.size(); i++)
+    {
+        if (shift[i][0] == 0)
+        {
+            count -= shift[i][1];
+        }
+        else
+        {
+            count += shift[i][1];
+        }
+    }
+
+    if (count == 0)
+    {
+        return s;
+    }
+
+    if (count > 0)
+    {
+        int l = s.length();
+        int k = std::abs(count) % l;
+        std::string s1 = s.substr(0, l - k);
+        std::string s2 = s.substr(l - k);
+
+        return s2 + s1;
+    }
+    else
+    {
+        int l = s.length();
+        int k = std::abs(count) % l;
+        std::string s1 = s.substr(0, k);
+        std::string s2 = s.substr(k);
+
+        return s2 + s1;
+    }
+}
+
+/**
+ * 604. Design Compressed String Iterator
+ */
+class StringIterator
+{
+    int l = 0;
+    int count = 0;
+    char ch = '\0';
+    std::string s;
+
+public:
+    StringIterator(std::string compressedString)
+    {
+        s = compressedString;
+    }
+
+    char next()
+    {
+        if (!hasNext())
+        {
+            return ' ';
+        }
+        if (count == 0)
+        {
+            ch = s[l++];
+
+            std::string len;
+            while (l < s.size() && std::isdigit(s[l]))
+            {
+                len += s[l++];
+            }
+            count = std::stoi(len);
+        }
+
+        count--;
+        return ch;
+    }
+
+    bool hasNext()
+    {
+        return count > 0 || l < s.size();
+    }
+};
+
+/**
+ * 359. Logger Rate Limiter
+ */
+class Logger
+{
+    std::unordered_map<std::string, int> map;
+
+public:
+    Logger()
+    {
+    }
+
+    bool shouldPrintMessage(int timestamp, std::string message)
+    {
+        if (map.find(message) != map.end() && timestamp - map[message] <= 10)
+        {
+            return false;
+        }
+
+        map[message] = timestamp;
+        return true;
+    }
+};
+
+/**
+ * 249. Group Shifted Strings
+ */
+std::vector<std::vector<std::string>> groupStrings(std::vector<std::string> &strings)
+{
+    std::unordered_map<std::string, std::vector<std::string>> shiftMap;
+    std::vector<std::vector<std::string>> result;
+    for (auto &str : strings)
+    {
+        std::string shiftedStr = "a";
+        int shiftValue = str[0] - 'a';
+        for (int i = 1; i < str.length(); i++)
+        {
+            char shiftedChar =
+                ((str[i] - 'a' - shiftValue) % 26 + 26) % 26 + 'a';
+            shiftedStr += shiftedChar;
+        }
+        shiftMap[shiftedStr].push_back(str);
+    }
+
+    for (auto &mapPair : shiftMap)
+    {
+        result.push_back(mapPair.second);
+    }
+    return result;
+}
+
+/**
+ * 346. Moving Average from Data Stream
+ */
+class MovingAverage
+{
+    std::queue<int> q;
+    int k, sum = 0;
+
+public:
+    MovingAverage(int size)
+    {
+        k = size;
+    }
+
+    double next(int val)
+    {
+        if (q.size() < k)
+        {
+            sum += val;
+        }
+        else
+        {
+            sum -= q.front();
+            sum += val;
+            q.pop();
+        }
+
+        q.push(val);
+        return sum / q.size();
+    }
+};
+
+/**
+ * 624. Maximum Distance in Arrays
+ */
+int maxDistance(std::vector<std::vector<int>> &arrays)
+{
+    int min = arrays[0].front(), max = arrays[0].back();
+    int res = 0;
+    for (int i = 1; i < arrays.size(); i++)
+    {
+        res = std::max({res,
+                        arrays[i].back() - min,
+                        max - arrays[i].front()});
+
+        min = std::min(min, arrays[i].front());
+        max = std::max(max, arrays[i].back());
+    }
+    return res;
+}
+
+/**
+ * 531. Lonely Pixel I
+ */
+int findLonelyPixel(std::vector<std::vector<char>> &picture)
+{
+    // std::unordered_map<int, int> imap;
+    // std::unordered_map<int, int> jmap;
+
+    // for (int i = 0; i < picture.size(); i++)
+    // {
+    //     for (int j = 0; j < picture[i].size(); j++)
+    //     {
+    //         if (picture[i][j] == 'B')
+    //         {
+    //             imap[i] += 1;
+    //             jmap[j] += 1;
+    //         }
+    //     }
+    // }
+
+    // int count = 0;
+    // for (int i = 0; i < picture.size(); i++)
+    // {
+    //     for (int j = 0; j < picture[i].size(); j++)
+    //     {
+    //         if (picture[i][j] == 'B' && imap[i] == 1 && jmap[j] == 1)
+    //         {
+    //             count++;
+    //         }
+    //     }
+    // }
+
+    // return count;
+
+    int rows = picture.size();
+    int cols = picture[0].size();
+
+    std::vector<int> rowCount(rows, 0);
+    std::vector<int> colCount(cols, 0);
+    std::vector<std::pair<int, int>> blackPixels;
+
+    for (int row = 0; row < rows; row++)
+    {
+        for (int col = 0; col < cols; col++)
+        {
+            if (picture[row][col] == 'B')
+            {
+                rowCount[row]++;
+                colCount[col]++;
+                blackPixels.push_back({row, col});
+            }
+        }
+    }
+
+    int res = 0;
+    for (const auto &[row, col] : blackPixels)
+    {
+        if (rowCount[row] == 1 && colCount[col] == 1)
+        {
+            res++;
+        }
+    }
+
+    return res;
+}
+
+/**
+ * 311. Sparse Matrix Multiplication
+ */
+std::vector<std::vector<int>> multiply(std::vector<std::vector<int>> &mat1, std::vector<std::vector<int>> &mat2)
+{
+    int rows = mat1.size();
+    int cols = mat2[0].size();
+    std::vector<std::vector<int>> res(rows, std::vector<int>(cols, 0));
+
+    for (int i = 0; i < mat1.size(); i++)
+    {
+        for (int k = 0; k < mat2.size(); k++)
+        {
+            if (mat1[i][k] == 0)
+            {
+                continue;
+            }
+
+            for (int j = 0; j < mat2[0].size(); j++)
+            {
+                if (mat2[k][j] != 0)
+                {
+                    res[i][j] += mat1[i][k] * mat2[k][j];
+                }
+            }
+        }
+    }
+
+    return res;
+}
+
+/**
+ * 723. Candy Crush
+ */
+
+class CandyCrush
+{
+public:
+    bool checkBoard(std::vector<std::vector<int>> &board, std::vector<std::vector<int>> &crush)
+    {
+        // check for Rows to crush
+        int needCrush = false;
+        for (int i = 0; i < board.size(); i++)
+        {
+            int count = 1;
+            int startj = 0, endj = 0;
+            for (int j = 1; j < board[0].size(); j++)
+            {
+                if (board[i][j - 1] == 0)
+                {
+                    continue;
+                }
+                if (board[i][j - 1] == board[i][j])
+                {
+                    if (count == 1)
+                    {
+                        startj = j - 1;
+                    }
+                    endj = j;
+                    count++;
+                }
+                else
+                {
+                    if (count >= 3)
+                    {
+                        for (int k = startj; k <= endj; k++)
+                        {
+                            crush[i][k] = 1;
+                        }
+                        needCrush = true;
+                    }
+                    count = 1;
+                    startj = j;
+                    endj = j;
+                }
+            }
+
+            // check for last matching sequence.
+            if (count >= 3)
+            {
+                for (int k = startj; k <= endj; k++)
+                {
+                    crush[i][k] = 1;
+                }
+                needCrush = true;
+            }
+        }
+
+        // check for Columns to crush
+        for (int i = 0; i < board[0].size(); i++)
+        {
+            int count = 1;
+            int starti = 0, endi = 0;
+            for (int j = 1; j < board.size(); j++)
+            {
+                if (board[j - 1][i] == 0)
+                {
+                    continue;
+                }
+                if (board[j - 1][i] == board[j][i])
+                {
+                    if (count == 1)
+                    {
+                        starti = j - 1;
+                    }
+                    endi = j;
+                    count++;
+                }
+                else
+                {
+                    if (count >= 3)
+                    {
+                        for (int k = starti; k <= endi; k++)
+                        {
+                            crush[k][i] = 1;
+                        }
+                        needCrush = true;
+                    }
+                    count = 1;
+                    starti = j;
+                    endi = j;
+                }
+            }
+
+            // check for last matching sequence.
+            if (count >= 3)
+            {
+                for (int k = starti; k <= endi; k++)
+                {
+                    crush[k][i] = 1;
+                }
+                needCrush = true;
+            }
+        }
+
+        return needCrush;
+    }
+
+    void crushOp(std::vector<std::vector<int>> &board, std::vector<std::vector<int>> &crush)
+    {
+        // check for columns crushes.
+        for (int i = 0; i < board[0].size(); i++)
+        {
+            int count = 0;
+            for (int j = board.size() - 1; j >= 0; j--)
+            {
+                bool isCrushed = crush[j][i] == 1;
+                if (isCrushed)
+                {
+                    count++;
+                }
+                crush[j][i] = isCrushed ? -count : count;
+            }
+        }
+
+        // crush the colums.
+        for (int i = 0; i < board[0].size(); i++)
+        {
+            int maxCount = 0;
+            for (int j = board.size() - 1; j >= 0; j--)
+            {
+                int dropCount = std::abs(crush[j][i]);
+                maxCount = std::max(maxCount, dropCount);
+
+                if (crush[j][i] < 0)
+                {
+                    continue;
+                }
+
+                board[j + dropCount][i] = board[j][i];
+            }
+
+            // adjust Zeros
+            for (int j = 0; j < maxCount; j++)
+            {
+                board[j][i] = 0;
+            }
+        }
+
+        // clean crush board
+        for (int i = 0; i < board.size(); i++)
+        {
+            for (int j = 0; j < board[0].size(); j++)
+            {
+                crush[i][j] = 0;
+            }
+        }
+
+        return;
+    }
+
+    std::vector<std::vector<int>> candyCrush(std::vector<std::vector<int>> &board)
+    {
+        std::vector<std::vector<int>> crush(board.size(), std::vector<int>(board[0].size(), 0));
+
+        while (checkBoard(board, crush))
+        {
+            crushOp(board, crush);
+        }
+
+        return board;
+    }
+};
 
 /**
  * 1. Two Sum
@@ -252,6 +960,12 @@ struct ListNode
     {
         this->val = val;
         this->next = next;
+    }
+
+    ListNode()
+    {
+        this->val = 0;
+        this->next = nullptr;
     }
 };
 
@@ -612,6 +1326,46 @@ std::vector<int> topKFrequent(std::vector<int> &nums, int k)
     return result;
 }
 
+// using priority queue
+std::vector<int> topKFrequentPairs(std::vector<int> &nums, int k)
+{
+    std::unordered_map<int, int> frequency;
+
+    for (int num : nums)
+    {
+        frequency[num]++;
+    }
+
+    auto comp = [](const auto &a, const auto &b)
+    {
+        return a.second > b.second;
+    };
+
+    std::priority_queue<
+        std::pair<int, int>,
+        std::vector<std::pair<int, int>>,
+        decltype(comp)>
+        pq(comp);
+
+    for (const auto &pair : frequency)
+    {
+        pq.push(pair);
+        if (pq.size() > k)
+        {
+            pq.pop();
+        }
+    }
+
+    std::vector<int> result;
+    while (!pq.empty())
+    {
+        result.push_back(pq.top().first);
+        pq.pop();
+    }
+
+    return result;
+}
+
 std::string encode(std::vector<std::string> &strs)
 {
     std::string ans;
@@ -968,6 +1722,91 @@ std::vector<std::vector<int>> nSum(std::vector<int> &nums, int target)
     std::sort(nums.begin(), nums.end());
     kSum(nums, quad, res, 4, 0, target);
     return res;
+}
+
+/**
+ * 39. Combination Sum
+ */
+void combinationSumUtil(std::vector<int> &candidates, std::vector<std::vector<int>> &res, std::vector<int> &path, int i, int sum, int target)
+{
+    if (sum == target)
+    {
+        res.push_back(path);
+        return;
+    }
+
+    if (i >= candidates.size() || sum > target)
+    {
+        return;
+    }
+
+    path.push_back(candidates[i]);
+    combinationSumUtil(candidates, res, path, i, sum + candidates[i], target);
+    path.pop_back();
+
+    combinationSumUtil(candidates, res, path, i + 1, sum, target);
+}
+
+std::vector<std::vector<int>> combinationSum(std::vector<int> &candidates, int target)
+{
+    std::vector<std::vector<int>> res;
+    std::vector<int> path;
+
+    combinationSumUtil(candidates, res, path, 0, 0, target);
+    return res;
+}
+
+/**
+ * 79. Word Search
+ */
+bool dfsexist(std::vector<std::vector<char>> &board, std::vector<std::vector<bool>> &visit, std::string &word, int l, int i, int j)
+{
+    if (l == word.length())
+    {
+        return true;
+    }
+
+    int n = board.size();
+    int m = board[0].size();
+    if (i >= n || i < 0 || j < 0 || j >= m || visit[i][j] == true || board[i][j] != word[l])
+    {
+        return false;
+    }
+
+    visit[i][j] = true;
+
+    bool res = dfsexist(board, visit, word, l + 1, i + 1, j) ||
+               dfsexist(board, visit, word, l + 1, i - 1, j) ||
+               dfsexist(board, visit, word, l + 1, i, j - 1) ||
+               dfsexist(board, visit, word, l + 1, i, j + 1);
+
+    visit[i][j] = false;
+
+    return res;
+}
+bool exist(std::vector<std::vector<char>> &board, std::string word)
+{
+    if (board.empty() || board[0].empty())
+    {
+        return false;
+    }
+
+    std::vector<std::vector<bool>> visit(board.size(), std::vector<bool>(board[0].size(), false));
+
+    for (int i = 0; i < board.size(); i++)
+    {
+        for (int j = 0; j < board[0].size(); j++)
+        {
+            bool res = dfsexist(board, visit, word, 0, i, j);
+
+            if (res)
+            {
+                return true;
+            }
+        }
+    }
+
+    return false;
 }
 
 /**
@@ -1415,6 +2254,1670 @@ long long minEnd(int n, int x)
     }
     return res;
 }
+
+/**
+ * 208. Implement Trie (Prefix Tree)
+ */
+
+struct TrieNode
+{
+    std::unordered_map<char, TrieNode *> map;
+    bool isEndNode = false;
+
+    TrieNode()
+    {
+    }
+};
+
+class Trie
+{
+
+    TrieNode *root;
+
+public:
+    Trie()
+    {
+        root = new TrieNode();
+    }
+
+    void insert(std::string word)
+    {
+        TrieNode *curr = root;
+        for (int i = 0; i < word.length(); i++)
+        {
+            if (curr->map.find(word[i]) == curr->map.end())
+            {
+                curr->map[word[i]] = new TrieNode();
+            }
+            curr = curr->map[word[i]];
+        }
+
+        curr->isEndNode = true;
+    }
+
+    bool search(std::string word)
+    {
+        TrieNode *curr = root;
+        for (int i = 0; i < word.length(); i++)
+        {
+            if (curr->map.find(word[i]) == curr->map.end())
+            {
+                return false;
+            }
+            curr = curr->map[word[i]];
+        }
+
+        return curr->isEndNode;
+    }
+
+    bool startsWith(std::string prefix)
+    {
+        TrieNode *curr = root;
+        for (int i = 0; i < prefix.length(); i++)
+        {
+            if (curr->map.find(prefix[i]) == curr->map.end())
+            {
+                return false;
+            }
+            curr = curr->map[prefix[i]];
+        }
+
+        return true;
+    }
+};
+
+class WordDictionary
+{
+private:
+    TrieNode *root;
+
+public:
+    WordDictionary()
+    {
+        root = new TrieNode();
+    }
+
+    void addWord(std::string word)
+    {
+        TrieNode *curr = root;
+        for (int i = 0; i < word.length(); i++)
+        {
+            if (curr->map.find(word[i]) == curr->map.end())
+            {
+                curr->map[word[i]] = new TrieNode();
+            }
+            curr = curr->map[word[i]];
+        }
+
+        curr->isEndNode = true;
+    }
+
+    bool searchDfs(TrieNode *root, std::string &word, int l)
+    {
+        if (l == word.length())
+        {
+            return root->isEndNode;
+        }
+
+        if (word[l] == '.')
+        {
+            for (auto &pair : root->map)
+            {
+                if (searchDfs(pair.second, word, l + 1))
+                {
+                    return true;
+                }
+            }
+        }
+        else
+        {
+            if (root->map.find(word[l]) == root->map.end())
+            {
+                return false;
+            }
+            return searchDfs(root->map[word[l]], word, l + 1);
+        }
+
+        return false;
+    }
+
+    bool search(std::string word)
+    {
+        return searchDfs(root, word, 0);
+    }
+};
+
+/**
+ * 207. Course Schedule
+ */
+
+bool canFinishDfs(std::unordered_map<int, std::vector<int>> &map, std::unordered_set<int> &visit, std::unordered_set<int> &cycle, int i)
+{
+    if (visit.find(i) != visit.end())
+    {
+        return true;
+    }
+
+    if (cycle.find(i) != cycle.end())
+    {
+        return false;
+    }
+
+    cycle.insert(i);
+
+    for (auto &nei : map[i])
+    {
+        if (!canFinishDfs(map, visit, cycle, nei))
+        {
+            return false;
+        }
+    }
+
+    cycle.erase(i);
+    visit.insert(i);
+
+    return true;
+}
+bool canFinish(int numCourses, std::vector<std::vector<int>> &prerequisites)
+{
+    std::unordered_map<int, std::vector<int>> map;
+    for (auto &pre : prerequisites)
+    {
+        map[pre[0]].push_back(pre[1]);
+    }
+
+    std::unordered_set<int> visit;
+    std::unordered_set<int> cycle;
+
+    for (int i = 0; i < numCourses; i++)
+    {
+        if (!canFinishDfs(map, visit, cycle, i))
+        {
+            return false;
+        }
+    }
+
+    return true;
+}
+
+/**
+ * 269. Alien Dictionary
+ */
+bool dfsAlienOrder(std::unordered_map<char, std::unordered_set<char>> &map, std::unordered_set<char> &visited, std::unordered_set<char> &cycle, std::vector<char> &res, char ch)
+{
+    if (visited.find(ch) != visited.end())
+    {
+        return true;
+    }
+
+    if (cycle.find(ch) != cycle.end())
+    {
+        return false;
+    }
+
+    cycle.insert(ch);
+
+    for (auto &nei : map[ch])
+    {
+        if (!dfsAlienOrder(map, visited, cycle, res, nei))
+        {
+            return false;
+        }
+    }
+
+    cycle.erase(ch);
+    visited.insert(ch);
+
+    res.push_back(ch);
+
+    return true;
+}
+
+std::string alienOrder(std::vector<std::string> &words)
+{
+    std::unordered_map<char, std::unordered_set<char>> map;
+
+    for (const auto &word : words)
+    {
+        for (char ch : word)
+        {
+            map[ch];
+        }
+    }
+
+    for (int i = 0; i < words.size() - 1; i++)
+    {
+        const std::string &word1 = words[i];
+        const std::string &word2 = words[i + 1];
+
+        if (word2.length() < word1.length() && word1.substr(0, word2.length()) == word2)
+        {
+            return "";
+        }
+
+        for (int j = 0; j < std::min(word1.length(), word2.length()); j++)
+        {
+            if (word1[j] == word2[j])
+            {
+                continue;
+            }
+            map[word1[j]].insert(word2[j]);
+            break;
+        }
+    }
+
+    std::vector<char> res;
+    std::unordered_set<char> visited;
+    std::unordered_set<char> cycle;
+
+    for (auto &pair : map)
+    {
+        if (!dfsAlienOrder(map, visited, cycle, res, pair.first))
+        {
+            return "";
+        }
+    }
+
+    std::reverse(res.begin(), res.end());
+    return std::string(res.begin(), res.end());
+}
+
+/**
+ * 91. Decode Ways
+ */
+// int numDecodsUtil(std::string &s, int i, std::unordered_map<int, int> &map)
+// {
+//     if (i == s.length())
+//     {
+//         return 1;
+//     }
+
+//     if (s[i] == '0')
+//     {
+//         return 0;
+//     }
+
+//     if (map.find(i) != map.end())
+//     {
+//         return map[i];
+//     }
+
+//     int res = numDecodsUtil(s, i + 1, map);
+
+//     if (i + 1 < s.length() &&
+//         (s[i] == '1' || (s[i] == '2' && s[i + 1] <= '6')))
+//     {
+//         res += numDecodsUtil(s, i + 2, map);
+//     }
+
+//     return map[i] = res;
+// }
+
+// int numDecodings(std::string s)
+// {
+//     std::unordered_map<int, int> map;
+//     return numDecodsUtil(s, 0, map);
+// }
+
+int decode(std::string s, int i, std::vector<int> &dp)
+{
+    if (i == s.length())
+    {
+        return 1;
+    }
+
+    if (i > s.length() || s[i] == '0')
+    {
+        return 0;
+    }
+
+    if (dp[i] != -1)
+    {
+        return dp[i];
+    }
+
+    int count = decode(s, i + 1, dp);
+
+    if (i + 1 < s.length() && (s[i] == '1' || (s[i] == '2' && s[i + 1] <= '6')))
+    {
+        count += decode(s, i + 2, dp);
+    }
+
+    return dp[i] = count;
+}
+
+int numDecodings(std::string s)
+{
+    std::vector<int> dp(s.length(), -1);
+
+    return decode(s, 0, dp);
+}
+
+int numDecodingsItr(std::string s)
+{
+    std::vector<int> dp(s.length() + 1, 0);
+    dp[s.length()] = 1;
+
+    for (int i = s.length() - 1; i >= 0; i--)
+    {
+        if (s[i] != '0')
+        {
+            dp[i] += dp[i + 1];
+        }
+
+        if (i + 1 < s.length() && (s[i] == '1' || (s[i] == '2' && s[i + 1] <= '6')))
+        {
+            dp[i] += dp[i + 2];
+        }
+    }
+
+    return dp[0];
+}
+
+int coinChange(std::vector<int> &coins, int amount)
+{
+    std::vector<int> dp(amount + 1, INT_MAX);
+    dp[0] = 0;
+
+    for (int i = 1; i <= amount; i++)
+    {
+        for (int j = 0; j < coins.size(); j++)
+        {
+            if (i - coins[j] >= 0 && dp[i - coins[j]] != INT_MAX)
+            {
+                dp[i] = std::min(dp[i], 1 + dp[i - coins[j]]);
+            }
+        }
+    }
+
+    return dp[amount] == INT_MAX ? -1 : dp[amount];
+}
+
+bool wordBreak(std::string s, std::vector<std::string> &wordDict)
+{
+    std::vector<bool> dp(s.length() + 1, false);
+    dp[s.length()] = true;
+
+    for (int i = s.length() - 1; i >= 0; i--)
+    {
+        for (int j = 0; j < wordDict.size(); j++)
+        {
+            int jLen = wordDict[j].length();
+            if (i + jLen <= s.length() && s.substr(i, jLen) == wordDict[j] && dp[i + jLen])
+            {
+                dp[i] = true;
+                break;
+            }
+        }
+    }
+
+    return dp[0];
+}
+
+int lengthOfLIS(std::vector<int> &nums)
+{
+    std::vector<int> dp(nums.size(), 1);
+
+    for (int i = 0; i < nums.size(); i++)
+    {
+        for (int j = 0; j < i; j++)
+        {
+            if (nums[i] > nums[j])
+            {
+                dp[i] = std::max(dp[i], 1 + dp[j]);
+            }
+        }
+    }
+
+    return *std::max_element(dp.begin(), dp.end());
+}
+
+int uniquePaths(int m, int n)
+{
+    std::vector<std::vector<int>> dp(m, std::vector<int>(n, 0));
+    for (int i = 0; i < n; i++)
+    {
+        dp[0][i] = 1;
+    }
+    for (int i = 0; i < m; i++)
+    {
+        dp[i][0] = 1;
+    }
+
+    for (int i = 1; i < m; i++)
+    {
+        for (int j = 1; j < n; j++)
+        {
+            dp[i][j] = dp[i - 1][j] + dp[i][j - 1];
+        }
+    }
+
+    return dp[m - 1][n - 1];
+}
+
+int longestCommonSubsequence(std::string text1, std::string text2)
+{
+    // std::vector<std::vector<int>> dp(text1.length() + 1, std::vector<int>(text2.length() + 1, 0));
+    // for (int i = 1; i <= text1.length(); i++)
+    // {
+    //     for (int j = 1; j <= text2.length(); j++)
+    //     {
+    //         if (text1[i-1] == text2[j-1])
+    //         {
+    //             dp[i][j] = 1 + dp[i - 1][j - 1];
+    //         }
+    //         else
+    //         {
+    //             dp[i][j] = std::max(dp[i - 1][j], dp[i][j - 1]);
+    //         }
+    //     }
+    // }
+
+    // return dp[text1.length()][text2.length()];
+
+    if (text1.size() < text2.size())
+    {
+        std::swap(text1, text2);
+    }
+
+    std::vector<int> dp(text2.size() + 1, 0);
+    for (int i = 1; i <= text1.size(); i++)
+    {
+        int prev = 0;
+        for (int j = 1; j <= text2.size(); j++)
+        {
+            int temp = dp[j];
+            if (text1[i - 1] == text2[j - 1])
+            {
+                dp[j] = 1 + prev;
+            }
+            else
+            {
+                dp[j] = std::max(dp[j], dp[j - 1]);
+            }
+            prev = temp;
+        }
+    }
+    return dp[text2.size()];
+}
+
+bool canJump(std::vector<int> &nums)
+{
+    int goal = nums.size() - 1;
+
+    for (int i = nums.size() - 2; i >= 0; i--)
+    {
+        if (i + nums[i] >= goal)
+        {
+            goal = i;
+        }
+    }
+
+    return goal == 0;
+}
+
+std::vector<std::vector<int>> insert(std::vector<std::vector<int>> &intervals, std::vector<int> &newInterval)
+{
+    std::vector<std::vector<int>> result;
+    int i = 0;
+
+    while (i < intervals.size() &&
+           intervals[i][1] < newInterval[0])
+    {
+        result.push_back(intervals[i++]);
+    }
+
+    while (i < intervals.size() &&
+           intervals[i][0] <= newInterval[1])
+    {
+        newInterval[0] = std::min(newInterval[0], intervals[i][0]);
+        newInterval[1] = std::max(newInterval[1], intervals[i][1]);
+        ++i;
+    }
+
+    result.push_back(newInterval);
+
+    while (i < intervals.size())
+    {
+        result.push_back(intervals[i++]);
+    }
+
+    return result;
+}
+
+#include <iostream>
+
+class SegmentTree
+{
+private:
+    std::vector<int> nums;
+    std::vector<int> seg;
+    std::vector<int> lazy;
+
+public:
+    SegmentTree(std::vector<int> &values) : nums(values)
+    {
+        int x = (int)(std::ceil(std::log2(nums.size())));
+        int max_size = 2 * (int)std::pow(2, x) - 1;
+        seg.resize(max_size);
+        lazy.resize(max_size);
+        construct(0, nums.size() - 1, 0);
+    }
+
+    void construct(int l, int r, int pos)
+    {
+        if (l > r)
+        {
+            return;
+        }
+
+        if (l == r)
+        {
+            seg[pos] = nums[l];
+            return;
+        }
+
+        int mid = (l + r) / 2;
+        construct(l, mid, 2 * pos + 1);
+        construct(mid + 1, r, 2 * pos + 2);
+
+        seg[pos] = std::min(seg[2 * pos + 1], seg[2 * pos + 2]);
+    }
+
+    void updateRange(int ul, int ur, int l, int r, int pos, int delta)
+    {
+        if (l > r)
+        {
+            return;
+        }
+
+        if (lazy[pos] != 0)
+        {
+            seg[pos] += lazy[pos];
+            if (l != r)
+            {
+                lazy[2 * pos + 1] += lazy[pos];
+                lazy[2 * pos + 2] += lazy[pos];
+            }
+            lazy[pos] = 0;
+        }
+
+        if (r < ul || l > ur)
+        {
+            return;
+        }
+
+        if (ul <= l && ur >= r)
+        {
+            seg[pos] += delta;
+            if (l != r)
+            {
+                lazy[2 * pos + 1] += delta;
+                lazy[2 * pos + 2] += delta;
+            }
+            return;
+        }
+
+        int mid = (l + r) / 2;
+
+        updateRange(ul, ur, l, mid, 2 * pos + 1, delta);
+        updateRange(ul, ur, mid + 1, r, 2 * pos + 2, delta);
+
+        seg[pos] = std::min(seg[2 * pos + 1], seg[2 * pos + 2]);
+    }
+
+    int rangeQuery(int ql, int qr, int l, int r, int pos)
+    {
+        if (lazy[pos] != 0)
+        {
+            seg[pos] += lazy[pos];
+            if (l != r)
+            {
+                lazy[2 * pos + 1] += lazy[pos];
+                lazy[2 * pos + 2] += lazy[pos];
+            }
+            lazy[pos] = 0;
+        }
+
+        if (ql <= l && qr >= r)
+        {
+            return seg[pos];
+        }
+
+        if (r < ql || l > qr)
+        {
+            return INT_MAX;
+        }
+
+        int mid = (l + r) / 2;
+
+        return std::min(rangeQuery(ql, qr, l, mid, 2 * pos + 1), rangeQuery(ql, qr, mid + 1, r, 2 * pos + 2));
+    }
+};
+
+class FenwickTree
+{
+private:
+    std::vector<int> nums;
+    std::vector<int> fen;
+
+public:
+    FenwickTree(std::vector<int> &values) : nums(values)
+    {
+        fen.resize(nums.size() + 1, 0);
+        createTree();
+    }
+
+    int getParent(int index)
+    {
+        return index - (index & -index);
+    }
+
+    int getNext(int index)
+    {
+        return index + (index & -index);
+    }
+
+    void createTree()
+    {
+        for (int i = 1; i <= nums.size(); i++)
+        {
+            int j = i;
+            while (j <= nums.size())
+            {
+                fen[j] += nums[i - 1];
+                j = getNext(j);
+            }
+        }
+    }
+
+    int getSum(int index)
+    {
+        index = index + 1;
+        int sum = 0;
+        while (index > 0)
+        {
+            sum += fen[index];
+            index = getParent(index);
+        }
+
+        return sum;
+    }
+};
+
+std::vector<std::vector<int>> merge(std::vector<std::vector<int>> &intervals)
+{
+    if (intervals.size() == 0)
+    {
+        return {};
+    }
+
+    std::vector<std::vector<int>> res;
+    auto comp = [](const std::vector<int> &a, const std::vector<int> &b)
+    {
+        return a[0] < b[0];
+    };
+    std::sort(intervals.begin(), intervals.end(), comp);
+
+    int start = intervals[0][0];
+    int end = intervals[0][1];
+
+    for (int i = 1; i < intervals.size(); i++)
+    {
+        // merge.
+        if (intervals[i][0] <= end)
+        {
+            start = std::min(start, intervals[i][0]);
+            end = std::max(end, intervals[i][1]);
+        }
+        else
+        {
+            res.push_back({start, end});
+            start = intervals[i][0];
+            end = intervals[i][1];
+        }
+    }
+
+    res.push_back({start, end});
+    return res;
+}
+
+int eraseOverlapIntervals(std::vector<std::vector<int>> &intervals)
+{
+    if (intervals.empty())
+    {
+        return 0;
+    }
+
+    auto comp = [](const std::vector<int> &a, const std::vector<int> &b)
+    {
+        return a[0] < b[0];
+    };
+
+    std::sort(intervals.begin(), intervals.end());
+    int removals = 0;
+    int end = intervals[0][1];
+
+    for (int i = 1; i < intervals.size(); ++i)
+    {
+        if (intervals[i][0] >= end)
+        {
+            end = intervals[i][1];
+        }
+        else
+        {
+            end = std::min(end, intervals[i][1]);
+            removals++;
+        }
+    }
+
+    return removals;
+}
+
+bool canAttendMeetings(std::vector<std::vector<int>> &intervals)
+{
+    if (intervals.empty())
+    {
+        return true;
+    }
+
+    auto comp = [](const std::vector<int> &a, const std::vector<int> &b)
+    {
+        return a[0] < b[0];
+    };
+    std::sort(intervals.begin(), intervals.end(), comp);
+
+    int preEnd = intervals[0][1];
+
+    for (int i = 1; i < intervals.size(); i++)
+    {
+        if (preEnd > intervals[i][0])
+        {
+            return false;
+        }
+
+        preEnd = intervals[i][1];
+    }
+
+    return true;
+}
+
+int minMeetingRooms(std::vector<std::vector<int>> &intervals)
+{
+
+    std::vector<std::pair<int, int>> time;
+    for (auto &interval : intervals)
+    {
+        time.push_back({interval[0], 1});
+        time.push_back({interval[1], -1});
+    }
+    std::sort(time.begin(), time.end());
+
+    int res = 0, count = 0;
+
+    for (auto &[first, second] : time)
+    {
+        count += second;
+        res = std::max(res, count);
+    }
+
+    return res;
+}
+
+std::vector<int> countBits(int n)
+{
+    std::vector<int> dp(n + 1);
+    for (int i = 1; i <= n; i++)
+    {
+        dp[i] = dp[i >> 1] + (i & 1);
+    }
+    return dp;
+}
+
+void setZeroes(std::vector<std::vector<int>> &matrix)
+{
+    int ROWS = matrix.size(), COLS = matrix[0].size();
+
+    bool zeroFirstRow = false;
+    bool zeroFirstCol = false;
+
+    for (int i = 0; i < COLS; i++)
+    {
+        zeroFirstRow |= matrix[0][i] == 0;
+    }
+
+    for (int i = 0; i < ROWS; i++)
+    {
+        zeroFirstCol |= matrix[i][0] == 0;
+    }
+
+    for (int i = 0; i < ROWS; i++)
+    {
+        for (int j = 0; j < COLS; j++)
+        {
+            if (matrix[i][j] == 0)
+            {
+                matrix[i][0] = 0;
+                matrix[0][j] = 0;
+            }
+        }
+    }
+
+    for (int i = 1; i < ROWS; i++)
+    {
+        for (int j = 1; j < COLS; j++)
+        {
+            if (matrix[i][0] == 0 || matrix[0][j] == 0)
+            {
+                matrix[i][j] = 0;
+            }
+        }
+    }
+
+    if (zeroFirstRow)
+    {
+        for (int i = 0; i < COLS; i++)
+        {
+            matrix[0][i] = 0;
+        }
+    }
+
+    if (zeroFirstCol)
+    {
+        for (int i = 0; i < ROWS; i++)
+        {
+            matrix[i][0] = 0;
+        }
+    }
+}
+
+void rotate(std::vector<std::vector<int>> &matrix)
+{
+    int top = 0, bottom = matrix.size() - 1, left = 0, right = matrix[0].size() - 1;
+
+    while (top < bottom)
+    {
+        for (int offset = 0; offset < right - left; offset++)
+        {
+            int savedTop = matrix[top][left + offset];
+
+            matrix[top][left + offset] =
+                matrix[bottom - offset][left];
+
+            matrix[bottom - offset][left] =
+                matrix[bottom][right - offset];
+
+            matrix[bottom][right - offset] =
+                matrix[top + offset][right];
+
+            matrix[top + offset][right] = savedTop;
+        }
+
+        top++;
+        bottom--;
+        right--;
+        left++;
+    }
+}
+
+std::vector<int> spiralOrder(std::vector<std::vector<int>> &matrix)
+{
+    int top = 0, bottom = matrix.size() - 1, left = 0, right = matrix[0].size() - 1;
+
+    std::vector<int> res;
+    while (top <= bottom && left <= right)
+    {
+        for (int i = left; i <= right; i++)
+        {
+            res.push_back(matrix[top][i]);
+        }
+        top++;
+
+        for (int i = top; i <= bottom; i++)
+        {
+            res.push_back(matrix[i][right]);
+        }
+        right--;
+
+        if (top <= bottom)
+        {
+            for (int i = right; i >= left; i--)
+            {
+                res.push_back(matrix[bottom][i]);
+            }
+            bottom--;
+        }
+
+        if (left <= right)
+        {
+            for (int i = bottom; i >= top; i--)
+            {
+                res.push_back(matrix[i][left]);
+            }
+            left++;
+        }
+    }
+
+    return res;
+}
+
+class MinStack
+{
+private:
+    std::stack<int> stack;
+    std::stack<int> minStack;
+
+public:
+    MinStack()
+    {
+    }
+
+    void push(int value)
+    {
+        stack.push(value);
+        int minTop = minStack.empty() ? INT_MAX : minStack.top();
+        minStack.push(std::min(minTop, value));
+    }
+
+    void pop()
+    {
+        stack.pop();
+        minStack.pop();
+    }
+
+    int top()
+    {
+        return stack.top();
+    }
+
+    int getMin()
+    {
+        return minStack.top();
+    }
+};
+
+int evalRPN(std::vector<std::string> &tokens)
+{
+    std::stack<int> stack;
+    for (auto &token : tokens)
+    {
+        if (token == "+")
+        {
+            int b = stack.top();
+            stack.pop();
+            int a = stack.top();
+            stack.pop();
+            stack.push(a + b);
+        }
+        else if (token == "-")
+        {
+            int b = stack.top();
+            stack.pop();
+            int a = stack.top();
+            stack.pop();
+            stack.push(a - b);
+        }
+        else if (token == "*")
+        {
+            int b = stack.top();
+            stack.pop();
+            int a = stack.top();
+            stack.pop();
+            stack.push(a * b);
+        }
+        else if (token == "/")
+        {
+            int b = stack.top();
+            stack.pop();
+            int a = stack.top();
+            stack.pop();
+            stack.push(a / b);
+        }
+        else
+        {
+            stack.push(std::stoi(token));
+        }
+    }
+
+    return stack.top();
+}
+
+std::vector<int> dailyTemperatures(std::vector<int> &temperatures)
+{
+    std::vector<int> res(temperatures.size(), 0);
+    std::stack<std::pair<int, int>> stack;
+
+    for (int i = 0; i < temperatures.size(); i++)
+    {
+        while (!stack.empty() && stack.top().first < temperatures[i])
+        {
+            auto pair = stack.top();
+            stack.pop();
+
+            res[pair.second] = i - pair.second;
+        }
+        stack.push({temperatures[i], i});
+    }
+
+    return res;
+}
+
+std::vector<int> dailyTemperaturesDp(std::vector<int> &temperatures)
+{
+    int n = temperatures.size();
+    std::vector<int> res(n, 0);
+
+    for (int i = n - 2; i >= 0; i--)
+    {
+        int j = i + 1;
+        while (j < n && temperatures[j] <= temperatures[i])
+        {
+            if (res[j] == 0)
+            {
+                j = n;
+                break;
+            }
+            j += res[j];
+        }
+
+        if (j < n)
+        {
+            res[i] = j - i;
+        }
+    }
+    return res;
+}
+
+int search(std::vector<int> &nums, int target)
+{
+    int l = 0, r = nums.size() - 1;
+    while (l <= r)
+    {
+        int mid = (l + r) / 2;
+
+        if (nums[mid] == target)
+        {
+            return mid;
+        }
+        else if (nums[mid] > target)
+        {
+            r = mid - 1;
+        }
+        else
+        {
+            l = mid + 1;
+        }
+    }
+
+    return -1;
+}
+
+bool searchMatrix(std::vector<std::vector<int>> &matrix, int target)
+{
+    int top = 0, bottom = matrix.size() - 1;
+    int l = 0, r = matrix[0].size() - 1;
+    while (top <= bottom)
+    {
+        int mid = (top + bottom) / 2;
+
+        if (matrix[mid][0] > target)
+        {
+            bottom = mid - 1;
+        }
+        else if (matrix[mid][r] < target)
+        {
+            top = mid + 1;
+        }
+        else
+        {
+            top = mid;
+            break;
+        }
+    }
+
+    if (top > bottom)
+    {
+        return false;
+    }
+
+    while (l <= r)
+    {
+        int mid = (l + r) / 2;
+
+        if (matrix[top][mid] > target)
+        {
+            r = mid - 1;
+        }
+        else if (matrix[top][mid] < target)
+        {
+            l = mid + 1;
+        }
+        else
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
+
+int minEatingSpeed(std::vector<int> &piles, int h)
+{
+    int min = 1;
+    int max = *std::max_element(piles.begin(), piles.end());
+
+    int l = min, r = max;
+    while (l <= r)
+    {
+        int mid = (l + r) / 2;
+
+        long long time = 0;
+        for (auto &pile : piles)
+        {
+            time += (static_cast<long long>(pile) / mid) + (pile % mid != 0);
+        }
+
+        if (time > h)
+        {
+            l = mid + 1;
+        }
+        else
+        {
+            r = mid - 1;
+        }
+    }
+
+    return l;
+}
+
+class TimeMap
+{
+private:
+    std::unordered_map<std::string, std::vector<std::pair<std::string, int>>> map;
+
+public:
+    TimeMap()
+    {
+    }
+
+    void set(std::string key, std::string value, int timestamp)
+    {
+        map[key].push_back({value, timestamp});
+    }
+
+    std::string get(std::string key, int timestamp)
+    {
+        auto &values = map[key];
+
+        int l = 0, r = values.size() - 1;
+
+        while (l <= r)
+        {
+            int mid = (l + r) / 2;
+
+            if (values[mid].second > timestamp)
+            {
+                r = mid - 1;
+            }
+            else
+            {
+                l = mid + 1;
+            }
+        }
+
+        return l == 0 ? "" : values[l - 1].first;
+    }
+};
+
+double findMedianSortedArrays(std::vector<int> &nums1, std::vector<int> &nums2)
+{
+    int n1 = nums1.size();
+    int n2 = nums2.size();
+
+    if (n1 > n2)
+    {
+        return findMedianSortedArrays(nums2, nums1);
+    }
+
+    int half = (n1 + n2 + 1) / 2;
+
+    int l = 0, r = n1;
+
+    while (l <= r)
+    {
+        int i = (l + r) / 2;
+        int j = half - i;
+
+        int a = i > 0 ? nums1[i - 1] : INT_MIN;
+        int b = j > 0 ? nums2[j - 1] : INT_MIN;
+        int c = i < n1 ? nums1[i] : INT_MAX;
+        int d = j < n2 ? nums2[j] : INT_MAX;
+
+        if (a <= d && b <= c)
+        {
+            if ((n1 + n2) % 2 == 0)
+            {
+                return (static_cast<double>(std::max(a, b)) + std::min(c, d)) / 2;
+            }
+            else
+            {
+                return std::max(a, b);
+            }
+        }
+        else if (a > d)
+        {
+            r = i - 1;
+        }
+        else
+        {
+            l = i + 1;
+        }
+    }
+
+    return -1;
+}
+
+ListNode *getKthNode(ListNode *curr, int k)
+{
+    while (curr && k > 0)
+    {
+        curr = curr->next;
+        k--;
+    }
+    return curr;
+}
+
+ListNode *reverseKGroup(ListNode *head, int k)
+{
+    ListNode *dummy = new ListNode(0, head);
+    ListNode *prevGrp = dummy;
+
+    while (true)
+    {
+
+        ListNode *kthNode = getKthNode(prevGrp, k);
+        if (!kthNode)
+        {
+            break;
+        }
+
+        ListNode *nextGrp = kthNode->next;
+
+        ListNode *prev = kthNode->next;
+        ListNode *curr = prevGrp->next;
+
+        while (curr != nextGrp)
+        {
+            ListNode *temp = curr->next;
+            curr->next = prev;
+            prev = curr;
+            curr = temp;
+        }
+
+        ListNode *temp = prevGrp->next;
+        prevGrp->next = kthNode;
+        prevGrp = temp;
+    }
+
+    head = dummy->next;
+    delete (dummy);
+
+    return head;
+}
+
+int carFleet(int target, std::vector<int> &position, std::vector<int> &speed)
+{
+    // std::stack<double> stack;
+
+    // std::vector<std::pair<int, int>> cars;
+    // for(int i=0; i< position.size(); i++){
+    //     cars.push_back({position[i], speed[i]});
+    // }
+
+    // auto comp = [] (const auto & a, const auto & b){
+    //     return a.first < b.first;
+    // };
+    // std::sort(cars.begin(), cars.end(), comp);
+
+    // for (int i = cars.size() - 1; i >= 0; i--)
+    // {
+    //     double time = static_cast<double>(target - cars[i].first) / cars[i].second;
+
+    //     if (stack.empty() || stack.top() < time)
+    //     {
+    //         stack.push(time);
+    //     }
+    // }
+
+    // return stack.size();
+
+    std::vector<std::pair<int, int>> cars(position.size());
+    for (int i = 0; i < position.size(); i++)
+    {
+        cars[i] = {position[i], speed[i]};
+    }
+
+    auto comp = [](const auto &a, const auto &b)
+    {
+        return a.first < b.first;
+    };
+    std::sort(cars.rbegin(), cars.rend(), comp);
+
+    int fleets = 1;
+    double prevTime = static_cast<double>(target - cars[0].first) / cars[0].second;
+    for (int i = 1; i < cars.size(); i++)
+    {
+        double currTime = static_cast<double>(target - cars[i].first) / cars[i].second;
+        if (currTime > prevTime)
+        {
+            fleets++;
+            prevTime = currTime;
+        }
+    }
+    return fleets;
+}
+
+int largestRectangleArea(std::vector<int> &heights)
+{
+    std::stack<std::pair<int, int>> stack;
+    int maxArea = 0;
+    for (int i = 0; i < heights.size(); i++)
+    {
+        int pos = i;
+        while (!stack.empty() && stack.top().first > heights[i])
+        {
+            auto pair = stack.top();
+            stack.pop();
+            pos = pair.second;
+            int area = (i - pair.second) * pair.first;
+            maxArea = std::max(maxArea, area);
+        }
+
+        stack.push({heights[i], pos});
+    }
+
+    while (!stack.empty())
+    {
+        auto pair = stack.top();
+        stack.pop();
+
+        int area = (heights.size() - pair.second) * pair.first;
+        maxArea = std::max(maxArea, area);
+    }
+
+    return maxArea;
+}
+
+class KthLargest
+{
+private:
+    std::priority_queue<int, std::vector<int>, std::greater<int>> pq;
+    int count = 0;
+
+public:
+    KthLargest(int k, std::vector<int> &nums)
+    {
+        count = k;
+        for (auto &num : nums)
+        {
+            pq.push(num);
+
+            if (pq.size() > k)
+            {
+                pq.pop();
+            }
+        }
+    }
+
+    int add(int val)
+    {
+        pq.push(val);
+
+        if (pq.size() > count)
+        {
+            pq.pop();
+        }
+
+        return pq.top();
+    }
+};
+
+int lastStoneWeight(std::vector<int> &stones)
+{
+    std::priority_queue<int> pq;
+
+    for (auto &stone : stones)
+    {
+        pq.push(stone);
+    }
+
+    while (pq.size() > 1)
+    {
+        int a = pq.top();
+        pq.pop();
+
+        int b = pq.top();
+        pq.pop();
+
+        if (a != b)
+        {
+            pq.push(a - b);
+        }
+    }
+
+    return pq.empty() ? 0 : pq.top();
+}
+
+std::vector<std::vector<int>> kClosest(std::vector<std::vector<int>> &points, int k)
+{
+    auto comp = [](auto const &a, auto const &b)
+    {
+        return a.first < b.first;
+    };
+    std::priority_queue<std::pair<double, std::vector<int>>, std::vector<std::pair<double, std::vector<int>>>, decltype(comp)>
+        pq(comp);
+
+    for (auto &point : points)
+    {
+        double dist = std::sqrt(point[0] * point[0] + point[1] * point[1]);
+        pq.push({dist, point});
+
+        if (pq.size() > k)
+        {
+            pq.pop();
+        }
+    }
+
+    std::vector<std::vector<int>> res;
+    while (!pq.empty())
+    {
+        res.push_back(pq.top().second);
+        pq.pop();
+    }
+
+    return res;
+}
+
+int findKthLargest(std::vector<int> &nums, int k)
+{
+    std::priority_queue<int, std::vector<int>, std::greater<int>> pq;
+
+    for (auto &num : nums)
+    {
+        pq.push(num);
+
+        if (pq.size() > k)
+        {
+            pq.pop();
+        }
+    }
+
+    return pq.top();
+}
+
+int quickSelect(std::vector<int> &nums, int l, int r, int k)
+{
+    int pivot = nums[r];
+    int i = l;
+
+    for (int j = l; j < r; j++)
+    {
+        if (nums[j] <= pivot)
+        {
+            std::swap(nums[i], nums[j]);
+            i++;
+        }
+    }
+
+    std::swap(nums[i], nums[r]);
+
+    if (i > k)
+    {
+        return quickSelect(nums, l, i - 1, k);
+    }
+    else if (i < k)
+    {
+        return quickSelect(nums, i + 1, r, k);
+    }
+    else
+    {
+        return nums[i];
+    }
+}
+
+int findKthLargest(std::vector<int> &nums, int k)
+{
+    k = nums.size() - k;
+    return quickSelect(nums, 0, nums.size() - 1, k);
+}
+
+int leastInterval(std::vector<char> &tasks, int n)
+{
+    // std::priority_queue<std::pair<int, char>> pq;
+    // std::queue<std::tuple<int, int, char>> queue;
+
+    // std::unordered_map<char, int> map;
+    // for (auto &task : tasks)
+    // {
+    //     map[task]++;
+    // }
+
+    // for (auto &pair : map)
+    // {
+    //     pq.push({pair.second, pair.first});
+    // }
+
+    // int time = 0;
+
+    // while (!pq.empty() || !queue.empty())
+    // {
+    //     time += 1;
+    //     if (!pq.empty())
+    //     {
+    //         std::pair<int, char> pair = pq.top();
+    //         pq.pop();
+    //         if (pair.first - 1 > 0)
+    //         {
+    //             queue.push({pair.first - 1, time + n, pair.second});
+    //         }
+    //     }
+
+    //     if (!queue.empty() && std::get<1>(queue.front()) == time)
+    //     {
+    //         auto tuple = queue.front();
+    //         queue.pop();
+    //         pq.push({std::get<0>(tuple), std::get<2>(tuple)});
+    //     }
+    // }
+
+    // return time;
+
+    std::vector<int> count(26, 0);
+    for (char task : tasks)
+    {
+        count[task - 'A']++;
+    }
+
+    std::sort(count.begin(), count.end());
+    int maxf = count[25];
+    int idle = (maxf - 1) * n;
+
+    for (int i = 24; i >= 0; i--)
+    {
+        idle -= std::min(maxf - 1, count[i]);
+    }
+    return std::max(0, idle) + tasks.size();
+}
+
+class Twitter
+{
+
+    std::unordered_map<int, std::vector<std::pair<int, int>>> postMap;
+    std::unordered_map<int, std::unordered_set<int>> userMap;
+    int time = 0;
+
+public:
+    Twitter()
+    {
+    }
+
+    void postTweet(int userId, int tweetId)
+    {
+        postMap[userId].push_back({tweetId, time});
+        if (postMap[userId].size() > 10) {
+            postMap[userId].erase(postMap[userId].begin());
+        }
+        time++;
+    }
+
+    std::vector<int> getNewsFeed(int userId)
+    {
+        std::priority_queue<std::pair<int, std::tuple<int, int, int>>> pq;
+        userMap[userId].insert(userId);
+
+        auto follweeIds = userMap[userId];
+        for (auto follweeId : follweeIds)
+        {
+            auto posts = postMap[follweeId];
+            if (posts.empty())
+            {
+                continue;
+            }
+            pq.push({posts[posts.size() - 1].second, {follweeId, posts[posts.size() - 1].first, posts.size() - 1}});
+        }
+
+        std::vector<int> res;
+        while (!pq.empty() && res.size() < 10)
+        {
+            auto post = pq.top();
+            pq.pop();
+
+            auto &[follweeId, tweetId, lastPostIndex] = post.second;
+            res.push_back(tweetId);
+
+            if (lastPostIndex > 0)
+            {
+                auto posts = postMap[follweeId];
+                pq.push({posts[lastPostIndex - 1].second, {follweeId, posts[lastPostIndex - 1].first, lastPostIndex - 1}});
+            }
+        }
+
+        return res;
+    }
+
+    void follow(int followerId, int followeeId)
+    {
+        userMap[followerId].insert(followeeId);
+    }
+
+    void unfollow(int followerId, int followeeId)
+    {
+        if (userMap[followerId].count(followeeId))
+        {
+            userMap[followerId].erase(followeeId);
+        }
+    }
+};
 
 int main()
 {
